@@ -74,6 +74,9 @@ En utilisant DNSSEC, les entreprise peuvent renforcer la sécurité de leurs inf
 
 ### Configuration
 
+Voici les étapes pour configurer DNSSEC sur bind9 de manière éfficace.
+
+
 
 
 ## Tests et validation de DNSSEC
