@@ -1,12 +1,15 @@
 ## Mise en œuvre pratique de DNSSEC: Implémentation (Bind9) et tests associés
 
-### Introduction
-Dans cette synthèse, je vais aborder différents aspects liés au système DNS en mettant l'accent sur les risques de sécurité auxquels il est confronté et la solution de sécurité DNSSEC (Domain Name System Security Extensions). 
-Je présenterai également les étapes afin d'implémenter DNSSEC avec Bind9, ainsi que les tests associés pour vérifier son bon fonctionnement.
+### Récapitulatif
+* Le DNS en entreprise
 
-### Récapitulatif sur le DNS
+Le réseau d'une entreprise comprend généralement, le résolveur placé en interne/Trusted zone avec un SOA interne et un SOA externe placé dans la DMZ.
 
-Pour démontrer ma compréhension du DNS, je vais expliquer en détail les différents types de ressources records et leur rôle dans la résolution des noms de domaine. Je discuterai des enregistrements A, AAAA, CNAME, MX, NS et TXT, en mettant en évidence leur utilité dans le fonctionnement global du DNS. De plus, j'expliquerai la structure hiérarchique du DNS, en décrivant le rôle des serveurs racines, des serveurs TLD et des serveurs autoritaires.
+Le rôle principal de résolveur placé en interne/Trusted zone est de recevoir les requêtes venant des utilisateurs et postes de travail en interne et de les transmettre aux SOA approprié pour obtenir les réponses adéquates. Il va interroger le SOA interne pour résoudre les noms de domaine internes, par exemple lorsque des clients envoient un requête pour le serveur web interne (ou autre), afin d'obtenir l'adresse ip qui correspond. Cela permet aux utilisateurs en interne d'accéder directement à ces services sans passer par internet et offrir du coup une meilleure performance et sécurité.
+Le SOA interne permet donc de gérer les zones DNS internes, qui contiennent les infos spécifiques à l'entreprise. Il répond aux requêtes DNS internes en résolvant les noms de domaine internes et fournis les réponses adéquates. En plaçant ce serveur dans le réseau interne, ça permet de limiter l'accès aux informations sensibles et de renforcer la sécurité globale du réseau.
+
+Quant à lui, le SOA externe est placé en DMZ. Pour rappel la DMZ est une zone conçue pour isoler les services accessibles publiquement.
+Le SOA externe gère les zones DNS publiques de l'entreprise et est utilisé pour les services accessibles depuis l'Internet. Il répond aux requêtes DNS externes provenant des clients externes. En plaçant celui-ci dans la DMZ, on réduit les menaces et vulnérabilités car les attaquants ne peuvent pas accéder directement au réseau interne de l'entreprise.
 
 ### Menaces courantes liées au DNS et mesures de protection
 
@@ -15,10 +18,4 @@ Pour démontrer ma compréhension du DNS, je vais expliquer en détail les diff�
 ### Tests et validation de DNSSEC
 
 ### Bibliographie
-    Mockapetris, P. (1993). Domain names - concepts and facilities. RFC 1034.
-    Eastlake 3rd, D., et al. (2005). DNS Security Introduction and Requirements. RFC 4033.
-    Andrews, M., et al. (2005). Resource Records for the DNS Security Extensions. RFC 4034.
-    Arends, R., et al. (2005). Protocol Modifications for the DNS Security Extensions. RFC 4035.
-    BIND 9 Administrator Reference Manual. https://bind9.readthedocs.io/
-    DNSSEC.net. https://dnssec.net/
-    DNSViz. https://dnsviz.net/
+https://www.varonis.com/fr/blog/dns-kezako
