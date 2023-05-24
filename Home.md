@@ -1,4 +1,4 @@
-## Mise en œuvre pratique de DNSSEC: Implémentation (Bind9) et tests associés
+## Mise en œuvre pratique de DNSSEC: Implémentation (Bind9) et tests associés + récapitulatif DNS
 
 ### Récapitulatif
 * Le DNS en entreprise
@@ -37,26 +37,38 @@ Exemple: `domaineParent.com.   IN   NS   ns1.domaineParent.com.`
 
 Parmi les menaces courantes liées au DNS, on retrouve:
 
-* cache poisoning: 
+* Cache poisoning: 
 
 _"le cache poisonong est une technique permettant de leurrer les afin de leur faire croire qu'ils reçoivent une réponse valide à une requête qu'ils effectuent, alors qu'elle est frauduleuse."_ (4)
 
 C'est en fait une attaque dans laquelle un attaquant modifie les infos stockées dans le cache du serveur DNS. L'objectif est de redirigé le trafic vers des sites Web malveillants. L'attaquant envoie des fausses réponses DNS au serveur DNS cible en les faisant passer pour des réponses légitimes provenant de serveurs DNS autoritaires. L'attaquant force donc le serveur DNS à stocker ces fausses informations dans son cache.
 
-* Pharming 
+* Pharming:
 
-* ID spoofing
+Même principe que le cache poisoning, l'attaquant redirige le trafic d'un utilisateur vers un site Web malveillant en modifiant les paramètres DNS mais généralement utilisé pour voler des informations telles que les identifiants de connexion/données personnelles.
 
-* DoS
+* ID spoofing:
+
+Cette attaque vise à tromper un serveur DNS en modifiant l'identifiant (ID) des requêtes DNS. D'habitude, quand un client envoie une requête DNS à un serveur, celui-ci attribue un ID unique à cette requête. L'ID est utilisé pour faire correspondre les réponses aux requêtes correspondantes.
+Lors d'une attaque d'ID spoofing, un attaquant essaie de prédire ou de deviner l'ID d'une requête DNS valide pour fournir une fausse réponse avant que le serveur DNS n'ait la chance de recevoir la véritable réponse. 
+L'objectif reste de tromper les utilisateurs et de les rediriger vers des sites Web malveillants de l'attaquant.
+
+* DoS: 
+
+Attaque qui a pour but de rendre un service indisponible en submergeant le serveur DNS de requêtes.
 
 * Tunneling DNS:
 
-Pour contrer ces menaces, des mesures de protection appropriées doivent être mises en place. Une solution efficace est l'utilisation du DNSSEC.
+Méthode qui permet de contourner les firewalls en utilisant le trafic DNS pour établir des communications avec des machines infectées derrière le firewal en contournant la sécuritée.
+
+
+Pour contrer ces menaces, des mesures de protection doivent être mises en place. Une solution efficace est l'utilisation du DNSSEC.
+
+### Configuration de DNSSEC dans Bind9
+
 Le DNSSEC est une technologie de sécurité qui ajoute des mécanismes de protection supplémentaires au DNS. Il utilise des signatures numériques pour garantir l'intégrité et l'authenticité des données DNS, prévenant ainsi l'usurpation d'identité et l'empoisonnement du cache.
 
 En adoptant DNSSEC, les organisations peuvent renforcer la sécurité de leurs infrastructures DNS et protéger les utilisateurs contre les attaques malveillantes. Cependant, il est important de noter que la mise en œuvre de DNSSEC nécessite la collaboration et la prise en charge de l'ensemble de l'écosystème DNS, y compris les registres, les registars et les fournisseurs de services DNS.
-
-### Configuration de DNSSEC dans Bind9
 
 ### Tests et validation de DNSSEC
 
@@ -76,3 +88,10 @@ En adoptant DNSSEC, les organisations peuvent renforcer la sécurité de leurs i
 13. https://www.inetdoc.net/guides/tutoriel-secu/tutoriel.securite.attaquesprotocoles.dns.html
 14. https://www.imperva.com/learn/application-security/dns-spoofing/
 15. https://en.wikipedia.org/wiki/DNS_spoofing
+16. https://www.varonis.com/fr/blog/quest-ce-que-le-dns-tunneling-guide-de-detection
+17. https://www.ambient-it.net/dns-tunneling-implementation/
+18. https://www.icann.org/resources/pages/dnssec-what-is-it-why-important-2019-03-20-fr
+19. https://fr.wikipedia.org/wiki/Domain_Name_System_Security_Extensions
+20. https://www.cloudflare.com/fr-fr/dns/dnssec/how-dnssec-works/
+21. https://www.digitalocean.com/community/tutorials/how-to-setup-dnssec-on-an-authoritative-bind-dns-server-2
+22. https://computingforgeeks.com/secure-bind-dns-server-with-dnssec-keys/
