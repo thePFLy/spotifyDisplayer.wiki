@@ -41,13 +41,13 @@ En résumé, la planification et la préparation, la configuration et la gestion
 
 Les attaques DDoS ont eu un impact significatif sur de nombreuses organisations et services en ligne. Voici quelques exemples concrets d'attaques DDoS et les mesures de protection qui ont été mises en place :
 
-    Attaque DDoS contre GitHub (2018) :
+* Attaque DDoS contre GitHub (2018) :
     Cette attaque a utilisé une technique d'amplification basée sur le protocole Memcached pour générer un trafic massif vers les serveurs de GitHub. L'attaque a atteint un pic de 1,35 térabits par seconde (Tbps), ce qui a rendu les services de GitHub indisponibles pendant plusieurs minutes. Pour se défendre contre cette attaque, GitHub a rapidement réagi en mettant en place un système de mitigation du trafic et en travaillant en étroite collaboration avec les fournisseurs de services Internet pour filtrer le trafic malveillant. Ils ont également mis en place une surveillance continue pour détecter et atténuer les futures attaques.
 
-    Attaque DDoS contre Dyn DNS (2016) :
+* Attaque DDoS contre Dyn DNS (2016) :
     Cette attaque a ciblé les serveurs DNS de Dyn, un important fournisseur de services DNS, et a perturbé l'accès à de nombreux sites Web populaires tels que Twitter, Reddit et Netflix. L'attaque a été réalisée en exploitant des milliers d'appareils IoT mal sécurisés, tels que des caméras de surveillance, pour inonder les serveurs DNS de requêtes. Les mesures de protection mises en place après cette attaque ont inclus l'amélioration de la sécurité des appareils IoT, la mise en place de mécanismes de détection des flux de trafic anormaux et la diversification des infrastructures DNS pour réduire l'impact potentiel d'attaques futures.
 
-    Attaque DDoS contre le fournisseur de services Cloudflare (2014) :
+* Attaque DDoS contre le fournisseur de services Cloudflare (2014) :
     Cloudflare, un fournisseur de services de sécurité et de mise en cache, a été la cible d'une attaque DDoS d'une ampleur record de 400 Gbps. L'attaque a été principalement mitigée en utilisant des techniques d'analyse comportementale pour détecter les modèles de trafic malveillant et en utilisant des systèmes d'analyse en temps réel pour adapter les mécanismes de blocage. Cloudflare a également utilisé une infrastructure mondiale distribuée pour répartir la charge du trafic et minimiser les effets de l'attaque.
 
 Ces exemples d'attaques DDoS mettent en évidence l'importance de la réactivité et de la mise en place de mécanismes de protection solides. Les organisations touchées ont adopté des mesures de mitigation, telles que le filtrage du trafic, la surveillance continue et la diversification des infrastructures, pour réduire l'impact des attaques et maintenir la disponibilité des services.
