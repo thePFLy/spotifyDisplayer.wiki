@@ -1,26 +1,26 @@
 ## Mise en œuvre pratique de DNSSEC: Implémentation (Bind9) et tests associés
 ### Introduction
 
-La sécurité et l'intégrité des informations échangées sur Internet sont des préoccupations majeures. Le système de noms de domaine (DNS) joue un rôle crucial dans la résolution des noms de domaine en adresses IP, permettant ainsi la navigation sur le Web et la communication entre les différents services en ligne. Cependant, le DNS est vulnérable à des attaques telles que la falsification de réponses et la manipulation des données. Pour renforcer la sécurité du DNS, le protocole DNSSEC (Domain Name System Security Extensions) a été développé.
+En tant qu'étudiant en sécurité informatique, je comprends l'importance du système de noms de domaine (DNS) dans la résolution des noms de domaine en adresses IP et dans la communication sur Internet. Le DNS est une infrastructure essentielle qui repose sur des concepts clés tels que les ressources records, la hiérarchie DNS, la délégation des zones et la sécurité des données.
 
-Dans cette synthèse, nous aborderons la mise en œuvre pratique de DNSSEC en utilisant le serveur DNS Bind9, tout en mettant l'accent sur la compréhension approfondie des différents aspects du DNS. Nous explorerons les ressources records, la hiérarchie DNS, la délégation des zones et les menaces courantes liées au DNS.
+Dans cette synthèse, je mettrai en évidence ma compréhension approfondie du DNS en explorant la mise en œuvre pratique de DNSSEC à l'aide du serveur DNS Bind9. Je m'efforcerai d'expliquer les concepts clés du DNS tout au long de ce travail, en soulignant leur pertinence pour assurer la sécurité et l'intégrité des données DNS.
 Travail
 
 ### I. Compréhension approfondie du DNS :
 
-Avant de se plonger dans la mise en œuvre de DNSSEC, il est essentiel de consolider notre compréhension du DNS dans son ensemble. Nous expliquerons en détail les ressources records les plus couramment utilisées, tels que les enregistrements A, AAAA, CNAME, MX, NS, et TXT, et leur rôle dans la résolution des noms de domaine en adresses IP. Nous discuterons également de la hiérarchie DNS, y compris les domaines de premier niveau (TLD), les serveurs racines et les serveurs autoritaires.
+Pour démontrer ma compréhension du DNS, je vais expliquer en détail les différents types de ressources records et leur rôle dans la résolution des noms de domaine. Je discuterai des enregistrements A, AAAA, CNAME, MX, NS et TXT, en mettant en évidence leur utilité dans le fonctionnement global du DNS. De plus, j'expliquerai la structure hiérarchique du DNS, en décrivant le rôle des serveurs racines, des serveurs TLD et des serveurs autoritaires.
 
 ### II. Configuration de DNSSEC dans Bind9 :
 
-Nous plongerons maintenant dans l'implémentation pratique de DNSSEC à l'aide du serveur DNS Bind9. Nous explorerons les étapes nécessaires pour configurer Bind9 afin de prendre en charge DNSSEC, en mettant l'accent sur les aspects spécifiques liés à la sécurisation du DNS. Cela inclura la génération et la gestion des clés DNSSEC, la configuration de la zone DNS pour intégrer DNSSEC, ainsi que la signature des enregistrements de la zone et la publication des clés de signature.
+Dans cette section, je mettrai en pratique ma compréhension du DNS en détaillant les étapes nécessaires pour configurer DNSSEC avec Bind9. Je décrirai le processus de génération et de gestion des clés DNSSEC, en soulignant leur importance pour assurer l'authenticité et l'intégrité des données DNS. J'expliquerai également comment signer les enregistrements de la zone DNS et publier les clés de signature dans la zone parente.
 
 ### III. Tests et validation de DNSSEC :
 
-Une fois la configuration DNSSEC effectuée, nous passerons à la phase de test et de validation. Nous examinerons les différentes méthodes pour tester la configuration DNSSEC et vérifier que la validation DNSSEC est correctement effectuée. Nous utiliserons des outils et des services de test DNSSEC pour évaluer la robustesse de notre implémentation.
+Pour évaluer ma compréhension pratique de DNSSEC, je présenterai les différentes méthodes de test et de validation de la configuration DNSSEC. Je décrirai les outils et services de test DNSSEC disponibles, et j'expliquerai comment interpréter et analyser les résultats de ces tests. Je mettrai en évidence l'importance de ces tests pour garantir l'efficacité de la configuration DNSSEC.
 
 ### IV. Menaces courantes liées au DNS et mesures de protection :
 
-Enfin, nous aborderons les menaces courantes auxquelles le DNS est exposé, telles que le cache poisoning, le DNS spoofing et les attaques DDoS ciblant les serveurs DNS. Nous discuterons des mesures de protection et des bonnes pratiques pour atténuer ces menaces, en mettant l'accent sur les mécanismes de sécurité offerts par DNSSEC.
+Dans cette partie, je démontrerai ma compréhension des menaces courantes liées au DNS en mettant l'accent sur des attaques telles que le cache poisoning, le DNS spoofing et les attaques DDoS ciblant les serveurs DNS. Je discuterai des mesures de protection et des bonnes pratiques pour atténuer ces menaces, en mettant en avant les mécanismes de sécurité offerts par DNSSEC.
 Bibliographie
 
     Mockapetris, P. (1993). Domain names - concepts and facilities. RFC 1034.
