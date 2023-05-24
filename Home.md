@@ -65,4 +65,10 @@ En adoptant DNSSEC, les organisations peuvent renforcer la sécurité de leurs i
 6. https://powerdmarc.com/fr/dns-types-queries-and-servers/amp/
 7. https://help.one.com/hc/en-us/articles/115005588149-What-is-a-registry-registrar-and-registrant-
 8. https://blog.netim.com/fr/news-netim/comprendre-la-hierarchie-des-institutions-registre-bureau-denregistrement-registrar-revendeur-reseller-et-registrant-1414/
-9. 
+9. https://uname.pingveno.net/blog/index.php/post/2019/03/02/La-d%C3%A9l%C3%A9gation-NS-d-un-sous-domaine%2C-cet-illustre-inconnu
+10. https://www.informatiweb-pro.net/admin-systeme/win-server/ws-2012-2012-r2-creer-un-serveur-dns-et-deleguer-des-sous-domaines--4.html
+11. https://www.kaspersky.fr/resource-center/definitions/pharming
+12. https://fr.wikipedia.org/wiki/Pharming
+13. https://www.inetdoc.net/guides/tutoriel-secu/tutoriel.securite.attaquesprotocoles.dns.html
+14. https://www.imperva.com/learn/application-security/dns-spoofing/
+15. https://en.wikipedia.org/wiki/DNS_spoofing
