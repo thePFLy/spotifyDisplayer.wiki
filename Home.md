@@ -20,7 +20,18 @@ Il existe trois types de requêtes DNS :
 
 3. Non récursive: Généralement utilisé par les résolveurs DNS pour chercher une IP spécifique qui n'est pas présente dans leur cache. Le résolveur envoie une requête à un serveur DNS spécifique et se contente d'une seule réponse. Il ne poursuit pas le processus de requête récursive pour obtenir une réponse complète, cela permet de limiter l'utilisation de la bande passante.
 
-* 
+* Gestion des noms de domaine public et réservation via les registars :
+
+Quand une entreprise souhaite réserver un nom de domaine accessible publiquement, elle doit passer par un registar (permet de gérer et réserver des noms de domaine) autorisé par le registry du TLD (Top Level Domain) qui correspond à son choix de nom de domaine. Les registars sont très important car ils permettent la gestion des noms de domaine en facilitant la réservation et le renouvellement des noms de domaine. C'est en fait des intermédiaires entre les entreprise et les registries (Registry: base de donnée de tout les sous domaines d'un TLD).
+
+* Délégation de zone
+
+Délégation de zone :
+
+_"La délégation DNS est le processus par lequel un serveur DNS autorise un autre serveur DNS à effectuer des actions faisant autorité au nom de ce serveur. Cela permet une utilisation plus efficace des ressources, en particulier lorsqu'il s'agit de déploiements à grande échelle."_ (1)
+
+C'est un mécanisme qui permet de diviser la gestion du DNS en différentes zones responsables de sous-domaines. Quand une entreprise va réserver un nom de domaine publique, elle doit configurer la délégation de zone pour indiquer au système DNS publique comment trouver la zone correspondante à son nom de domaine. Il faut pour cela ajouter des enregistrements NS au domaine parent.
+Exemple: `domaineParent.com.   IN   NS   ns1.domaineParent.com.`
 
 ### Menaces courantes liées au DNS et mesures de protection
 
@@ -29,4 +40,5 @@ Il existe trois types de requêtes DNS :
 ### Tests et validation de DNSSEC
 
 ### Bibliographie
-https://www.varonis.com/fr/blog/dns-kezako
+1. https://powerdmarc.com/fr/dmarc-subdomain-delegation/
+2. https://www.varonis.com/fr/blog/dns-kezako
