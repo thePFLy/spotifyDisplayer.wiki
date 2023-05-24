@@ -59,3 +59,9 @@ En conclusion, les attaques DDoS représentent une menace sérieuse pour les org
 Il est important de rester à jour avec les dernières techniques d'attaque et de défense contre les attaques DDoS, car les attaquants continuent d'évoluer leurs tactiques. En suivant les bonnes pratiques et en tirant des leçons des études de cas et des exemples réels, les organisations peuvent améliorer leur résilience face aux attaques DDoS et maintenir la disponibilité de leurs services pour les utilisateurs légitimes.
 
 ## Bibliographie
+1. Akamai ,[ Qu'est-ce qu'une attaque DDoS ? ](https://www.akamai.com/fr/glossary/what-is-ddos), consulté le 24/05/2023
+2. Kaspersky ,[Qu'est-ce qu'une attaque DDoS ?](https://www.kaspersky.fr/resource-center/threats/ddos-attacks), consulté le 24/05/2023
+3. Mathilde Saliou ,[C'est quoi, une attaque collective par saturation de service ?](https://www.numerama.com/cyberguerre/1099384-quest-ce-quune-attaque-ddos.html),  25 septembre 2022, consulté le 24/05/2023
+4. Cloudfare ,[Comment fonctionne une attaque DDoS](https://www.cloudflare.com/fr-fr/learning/ddos/what-is-a-ddos-attack/), consulté le 24/05/2023
+5. One ,[Qu’est-ce que le DDoS ?](https://www.one.com/fr/securite-de-site-web/qu-est-ceque-attaques-force-brute-ddos), consulté le 24/05/2023
+6. Frandroid ,[Qu’est-ce qu’une attaque DDoS ?](https://www.frandroid.com/culture-tech/securite-applications/1628765_quest-ce-quune-attaque-ddos), 22 mai 2023, consulté le 24/05/2023
