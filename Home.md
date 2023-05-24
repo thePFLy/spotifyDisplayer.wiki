@@ -1,7 +1,7 @@
-## Mise en œuvre pratique de DNSSEC: Implémentation (Bind9) et tests associés + récapitulatif DNS
+# Mise en œuvre pratique de DNSSEC: Implémentation (Bind9) et tests associés + récapitulatif DNS
 
-### Récapitulatif
-* Le DNS en entreprise
+## Récapitulatif
+### Le DNS en entreprise
 
 Le réseau d'une entreprise comprend généralement, le résolveur placé en interne/Trusted zone avec un SOA interne et un SOA externe placé dans la DMZ.
 
@@ -11,7 +11,7 @@ Le SOA interne permet donc de gérer les zones DNS internes, qui contiennent les
 Quant à lui, le SOA externe est placé en DMZ. Pour rappel la DMZ est une zone conçue pour isoler les services accessibles publiquement.
 Le SOA externe gère les zones DNS publiques de l'entreprise et est utilisé pour les services accessibles depuis l'Internet. Il répond aux requêtes DNS externes provenant des clients externes. En plaçant celui-ci dans la DMZ, on réduit les menaces et vulnérabilités car les attaquants ne peuvent pas accéder directement au réseau interne de l'entreprise.
 
-* Les types de requêtes: 
+### Les types de requêtes: 
 Il existe trois types de requêtes DNS :
 
 1. Récursive: Globalement, quand un pc ou un résolveur effectue une requête récursive, il demande au serveur DNS de lui fournir directement la réponse complète. Cela veut dire que le serveur DNS interroge les autres serveurs DNS de manière itérative jusqu’à quand il obtient la réponse souhaitée.
@@ -20,11 +20,11 @@ Il existe trois types de requêtes DNS :
 
 3. Non récursive: Généralement utilisé par les résolveurs DNS pour chercher une IP spécifique qui n'est pas présente dans leur cache. Le résolveur envoie une requête à un serveur DNS spécifique et se contente d'une seule réponse. Il ne poursuit pas le processus de requête récursive pour obtenir une réponse complète, cela permet de limiter l'utilisation de la bande passante.
 
-* Gestion des noms de domaine public et réservation via les registars :
+### Gestion des noms de domaine public et réservation via les registars :
 
 Quand une entreprise souhaite réserver un nom de domaine accessible publiquement, elle doit passer par un registar (permet de gérer et réserver des noms de domaine) autorisé par le registry du TLD (Top Level Domain) qui correspond à son choix de nom de domaine. Les registars sont très important car ils permettent la gestion des noms de domaine en facilitant la réservation et le renouvellement des noms de domaine. C'est en fait des intermédiaires entre les entreprise et les registries (Registry: base de donnée de tout les sous domaines d'un TLD).
 
-* Délégation de zone
+### Délégation de zone
 
 Délégation de zone :
 
@@ -64,15 +64,21 @@ Méthode qui permet de contourner les firewalls en utilisant le trafic DNS pour 
 
 Pour contrer ces menaces, des mesures de protection doivent être mises en place. Une solution efficace est l'utilisation du DNSSEC.
 
-### Configuration de DNSSEC dans Bind9
+## Configuration de DNSSEC dans Bind9
 
-Le DNSSEC est une technologie de sécurité qui ajoute des mécanismes de protection supplémentaires au DNS. Il utilise des signatures numériques pour garantir l'intégrité et l'authenticité des données DNS, prévenant ainsi l'usurpation d'identité et l'empoisonnement du cache.
+### DNSSEC c'est quoi ?
 
-En adoptant DNSSEC, les organisations peuvent renforcer la sécurité de leurs infrastructures DNS et protéger les utilisateurs contre les attaques malveillantes. Cependant, il est important de noter que la mise en œuvre de DNSSEC nécessite la collaboration et la prise en charge de l'ensemble de l'écosystème DNS, y compris les registres, les registars et les fournisseurs de services DNS.
+Le DNSSEC est une sécuritée qui ajoute des mécanismes de protection supplémentaires au DNS. Il utilise des signatures pour garantir "l'intégrité et l'authenticité des données DNS".
 
-### Tests et validation de DNSSEC
+En utilisant DNSSEC, les entreprise peuvent renforcer la sécurité de leurs infrastructures DNS et protéger les utilisateurs contre les attaques malveillantes. C'est pourquoi je vais expliquer comment configurer DNSSEC sur bind9...
 
-### Bibliographie
+### Configuration
+
+
+
+## Tests et validation de DNSSEC
+
+## Bibliographie
 1. https://powerdmarc.com/fr/dmarc-subdomain-delegation/
 2. https://www.varonis.com/fr/blog/dns-kezako
 3. https://www.nameshield.com/ressources/lexique/dns-cache-poisoning/
