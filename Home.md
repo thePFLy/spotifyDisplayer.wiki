@@ -72,11 +72,13 @@ Le DNSSEC est une sécuritée qui ajoute des mécanismes de protection suppléme
 
 En utilisant DNSSEC, les entreprise peuvent renforcer la sécurité de leurs infrastructures DNS et protéger les utilisateurs contre les attaques malveillantes. C'est pourquoi je vais expliquer comment configurer DNSSEC sur bind9...
 
-### Configuration
+### Configuration du DNSSEC (SOA externe)
 
 Voici les étapes pour configurer DNSSEC sur bind9 de manière éfficace.
 
+Avant tout, il faut activer DNSSEC dans les `options{ }` de votre fichier `named.conf.options` où `named.conf` en fonction de votre configuration:
 
+`nano /etc/bind/named.conf.options`
 
 
 ## Tests et validation de DNSSEC
