@@ -1,10 +1,8 @@
 ## Mise en œuvre pratique de DNSSEC: Implémentation (Bind9) et tests associés
+
 ### Introduction
-
-En tant qu'étudiant en sécurité informatique, je comprends l'importance du système de noms de domaine (DNS) dans la résolution des noms de domaine en adresses IP et dans la communication sur Internet. Le DNS est une infrastructure essentielle qui repose sur des concepts clés tels que les ressources records, la hiérarchie DNS, la délégation des zones et la sécurité des données.
-
-Dans cette synthèse, je mettrai en évidence ma compréhension approfondie du DNS en explorant la mise en œuvre pratique de DNSSEC à l'aide du serveur DNS Bind9. Je m'efforcerai d'expliquer les concepts clés du DNS tout au long de ce travail, en soulignant leur pertinence pour assurer la sécurité et l'intégrité des données DNS.
-Travail
+Dans cette synthèse, je vais aborder différents aspects liés au système DNS en mettant l'accent sur les risques de sécurité auxquels il est confronté et la solution de sécurité DNSSEC (Domain Name System Security Extensions). 
+Je présenterai également les étapes afin d'implémenter DNSSEC avec Bind9, ainsi que les tests associés pour vérifier son bon fonctionnement.
 
 ### I. Compréhension approfondie du DNS :
 
