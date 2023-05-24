@@ -33,7 +33,24 @@ _"La délégation DNS est le processus par lequel un serveur DNS autorise un aut
 C'est un mécanisme qui permet de diviser la gestion du DNS en différentes zones responsables de sous-domaines. Quand une entreprise va réserver un nom de domaine publique, elle doit configurer la délégation de zone pour indiquer au système DNS publique comment trouver la zone correspondante à son nom de domaine. Il faut pour cela ajouter des enregistrements NS au domaine parent.
 Exemple: `domaineParent.com.   IN   NS   ns1.domaineParent.com.`
 
-### Menaces courantes liées au DNS et mesures de protection
+### Menaces courantes liées au DNS et mesures de protection (DNSSEC)
+
+Parmi les menaces courantes liées au DNS, on retrouve:
+
+* cache poisoning: 
+
+* Pharming 
+
+* ID spoofing
+
+* DoS
+
+* Tunneling DNS:
+
+Pour contrer ces menaces, des mesures de protection appropriées doivent être mises en place. Une solution efficace est l'utilisation du DNSSEC.
+Le DNSSEC est une technologie de sécurité qui ajoute des mécanismes de protection supplémentaires au DNS. Il utilise des signatures numériques pour garantir l'intégrité et l'authenticité des données DNS, prévenant ainsi l'usurpation d'identité et l'empoisonnement du cache.
+
+En adoptant DNSSEC, les organisations peuvent renforcer la sécurité de leurs infrastructures DNS et protéger les utilisateurs contre les attaques malveillantes. Cependant, il est important de noter que la mise en œuvre de DNSSEC nécessite la collaboration et la prise en charge de l'ensemble de l'écosystème DNS, y compris les registres, les registars et les fournisseurs de services DNS.
 
 ### Configuration de DNSSEC dans Bind9
 
@@ -42,3 +59,10 @@ Exemple: `domaineParent.com.   IN   NS   ns1.domaineParent.com.`
 ### Bibliographie
 1. https://powerdmarc.com/fr/dmarc-subdomain-delegation/
 2. https://www.varonis.com/fr/blog/dns-kezako
+3. https://www.nameshield.com/ressources/lexique/dns-cache-poisoning/
+4. https://fr.wikipedia.org/wiki/Empoisonnement_du_cache_DNS
+5. http://praveensreenivas.blogspot.com/2016/03/dmz-computing.html
+6. https://powerdmarc.com/fr/dns-types-queries-and-servers/amp/
+7. https://help.one.com/hc/en-us/articles/115005588149-What-is-a-registry-registrar-and-registrant-
+8. https://blog.netim.com/fr/news-netim/comprendre-la-hierarchie-des-institutions-registre-bureau-denregistrement-registrar-revendeur-reseller-et-registrant-1414/
+9. 
