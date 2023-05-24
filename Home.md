@@ -76,12 +76,134 @@ En utilisant DNSSEC, les entreprise peuvent renforcer la sécurité de leurs inf
 
 Voici les étapes pour configurer DNSSEC sur bind9 de manière éfficace.
 
-Avant tout, il faut activer DNSSEC dans les `options{ }` de votre fichier `named.conf.options` où `named.conf` en fonction de votre configuration:
+1. Avant tout, il faut activer DNSSEC dans les `options{ }` de votre fichier `named.conf.options` où `named.conf` en fonction de votre configuration:
+* Ouvrir avec l'éditeur nano le fichier contenant les options de named.conf: `nano /etc/bind/named.conf.options` et insérer les lignes suivantes dans les options: 
+```
+dnssec-enable yes;
+dnssec-validation yes;
+dnssec-lookaside auto;
+```
 
-`nano /etc/bind/named.conf.options`
+2. Créer une ZSK (Zone Signing Key) et une KSK (Key Signing Key): 
+
+* ZSK: Utilisée pour signer les enregistrements de ressources dans la zone de domaine donnée, _"assurant ainsi l'intégrité des données et la validité des réponses DNS."_ (23)
+
+`dnssec-keygen -a NSEC3RSASHA1 -b 2048 -n ZONE example.com`
+
+KSK: signature plus puissante utilisée pour signer la ZSK
+
+`dnssec-keygen -f KSK -a NSEC3RSASHA1 -b 4096 -n ZONE example.com`
+
+3. Le répertoire aura maintenant 4 clés - des paires privées/publiques de ZSK et KSK. Il faut maintenant ajouter les clés publiques qui contiennent l'enregistrement DNSKEY au fichier de zone. On va utiliser cette boucle:
+```
+for key in `ls Kexample.com*.key`
+do
+echo "\$INCLUDE $key">> example.com.zone
+done
+```
+
+4. Maintenant que les clés sont ajoutées au fichier de zone, on va signer la zone avec cette commande :
+
+`dnssec-signzone -3 $(head -c 1000 /dev/random | sha1sum | cut -b 1-16) -A -N INCREMENT -o <zonename> -t <zonefilename>`
+
+L'output devrait ressembler à ceci:
+```
+root@ubuntu:/var/cache/bind# dnssec-signzone -A -3 $(head -c 1000 /dev/random | sha1sum | cut -b 1-16) -N INCREMENT -o l2-4.ephec-ti.be -t l2-4.ephec-ti.be.zone
+Verifying the zone using the following algorithms: NSEC3RSASHA1.
+Zone signing complete:
+Algorithm: NSEC3RSASHA1: KSKs: 1 active, 0 stand-by, 0 revoked
+                        ZSKs: 1 active, 0 stand-by, 0 revoked
+example.com.zone.signed
+Signatures generated:                       14
+Signatures retained:                         0
+Signatures dropped:                          0
+Signatures successfully verified:            0
+Signatures unsuccessfully verified:          0
+Signing time in seconds:                 0.046
+Signatures per second:                 298.310
+Runtime in seconds:                      0.056
+```
+
+5. Charger la zone signée: 
+
+* Modifier le fichier `named.conf.local` où `named.conf` en fonction de votre configuration:
 
 
-## Tests et validation de DNSSEC
+`nano /etc/bind/named.conf.local`
+
+* Changer l'option file de la zone concernée: 
+
+```
+zone "example.com" IN {
+    ///// zone option /////
+    file "example.com.zone.signed";
+};
+```
+
+6. Redémarrer Bind9:
+
+`sudo systemctl restart bind9 `
+
+
+## Tests de DNSSEC
+
+Option 1: `Dig`
+
+`dig A example.com.`
+
+```
+; <<>> DiG 9.8.4-rpz2+rl005.12-P1 <<>> A example.com. @localhost +noadditional +dnssec +multiline
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 32902
+;; flags: qr aa rd; QUERY: 1, ANSWER: 2, AUTHORITY: 3, ADDITIONAL: 5
+;; WARNING: recursion requested but not available
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 4096
+;; QUESTION SECTION:
+;example.com.         IN A
+
+;; ANSWER SECTION:
+example.com.          86400 IN A 93.184.216.119
+example.com.          86400 IN RRSIG A 7 2 86400 20131227171405 (
+                            20131127171405 40400 example.com.
+                            JCoL8L7As1a8CXnx1W62O94eQl6zvVQ3prtNK7BWIW9O
+                            lir/4V+a6c+0tbt4z4lhgmb0sb+qdvqRnlI7CydaSZDb
+                            hlrJA93fHqFqNXw084YD1gWC+M8m3ewbobiZgBUh5W66
+                            1hsVjWZGvvQL+HmobuSvsF8WBMAFgJgYLg0YzBAvwHIk
+                            886be6vbNeAltvPl9I+tjllXkMK5dReMH40ulgKo+Cwb
+                            xNQ+RfHhCQIwKgyvL1JGuHB125rdEQEVnMy26bDcC9R+
+                            qJNYj751CEUZxEEGI9cZkD44oHwDvPgF16hpNZGUdo8P
+                            GtuH4JwP3hDIpNtGTsQrFWYWL5pUuuQRwA== )
+
+;; AUTHORITY SECTION:
+example.com.          86400 IN NS master.example.com.
+example.com.          86400 IN NS slave.example.com.
+example.com.          86400 IN RRSIG NS 7 2 86400 20131227171405 (
+                            20131127171405 40400 example.com.
+                            hEGzNvKnc3sXkiQKo9/+ylU5WSFWudbUc3PAZvFMjyRA
+                            j7dzcVwM5oArK5eXJ8/77CxL3rfwGvi4LJzPQjw2xvDI
+                            oVKei2GJNYekU38XUwzSMrA9hnkremX/KoT4Wd0K1NPy
+                            giaBgyyGR+PT3jIP95Ud6J0YS3+zg60Zmr9iQPBifH3p
+                            QrvvY3OjXWYL1FKBK9+rJcwzlsSslbmj8ndL1OBKPEX3
+                            psSwneMAE4PqSgbcWtGlzySdmJLKqbI1oB+d3I3bVWRJ
+                            4F6CpIRRCb53pqLvxWQw/NXyVefNTX8CwOb/uanCCMH8
+                            wTYkCS3APl/hu20Y4R5f6xyt8JZx3zkZEQ== )
+
+;; Query time: 0 msec
+;; SERVER: 127.0.0.1#53(127.0.0.1)
+;; WHEN: Thu Nov 28 00:01:06 2013
+;; MSG SIZE  rcvd: 1335
+```
+
+Si le DNSSEC est fonctionnel, les RRSIG record devraient être présent dans la section `ANSWER`
+
+Option 2: Utiliser un site d'analyse DNS tel que [celui ci](https://dnssec-analyzer.verisignlabs.com):
+
+![image](https://github.com/thePFLy/spotifyDisplayer/assets/92318644/3b07e69b-1475-42a4-a4d0-62e2d7dc37dd)
+
+Si le DNSSEC est fonctionnel, l'analyse du site devrait afficher des RRSIG et DNSKEY validés.
 
 ## Bibliographie
 1. https://powerdmarc.com/fr/dmarc-subdomain-delegation/
@@ -106,3 +228,4 @@ Avant tout, il faut activer DNSSEC dans les `options{ }` de votre fichier `named
 20. https://www.cloudflare.com/fr-fr/dns/dnssec/how-dnssec-works/
 21. https://www.digitalocean.com/community/tutorials/how-to-setup-dnssec-on-an-authoritative-bind-dns-server-2
 22. https://computingforgeeks.com/secure-bind-dns-server-with-dnssec-keys/
+23. https://csrc.nist.gov/glossary/term/zone_signing_key
