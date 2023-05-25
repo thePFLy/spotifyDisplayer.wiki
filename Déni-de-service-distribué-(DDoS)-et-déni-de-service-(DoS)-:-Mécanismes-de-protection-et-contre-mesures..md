@@ -5,7 +5,7 @@
 ### Définition
 Le déni de service distribué (DDoS) est une forme d'attaque informatique visant à rendre un service ou une ressource indisponible en submergeant les ressources d'un système ou d'un réseau avec un trafic excessif. Contrairement à une attaque de déni de service (DoS) classique, où un seul point d'origine est utilisé pour lancer l'attaque, une attaque DDoS implique la coordination d'un grand nombre de machines compromises, appelées « zombies » ou « botnets », réparties sur différents réseaux.
 
-![image](https://github.com/thePFLy/spotifyDisplayer/assets/92318644/7d275b84-f4ed-4572-b3dc-c612ec2afafb)
+![image](https://github.com/thePFLy/spotifyDisplayer/assets/92318644/0d8f693b-6136-4cf1-a413-a5be0c9a9c9c)
 
 ### But
 L'objectif principal des attaques DDoS est de perturber, voire d'interrompre, les services en ligne offerts par une organisation ciblée. Ces attaques peuvent toucher diverses industries, telles que les services bancaires, les fournisseurs de services Internet, les sites de commerce électronique, les plateformes de jeux en ligne, etc. L'ampleur croissante des attaques DDoS est une préoccupation majeure pour les organisations, car elles peuvent entraîner des pertes financières, une détérioration de la réputation, et une baisse de la confiance des utilisateurs.
