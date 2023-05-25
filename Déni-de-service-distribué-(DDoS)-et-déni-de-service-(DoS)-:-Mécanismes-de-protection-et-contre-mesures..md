@@ -1,6 +1,6 @@
 # Mécanismes de protection contre les attaques par déni de service distribué (DDoS)
 
-## Introduction
+## C'est quoi une attaque DDoS (en détail)
 Le déni de service distribué (DDoS) est une forme d'attaque informatique visant à rendre un service ou une ressource indisponible en submergeant les ressources d'un système ou d'un réseau avec un trafic excessif. Contrairement à une attaque de déni de service (DoS) classique, où un seul point d'origine est utilisé pour lancer l'attaque, une attaque DDoS implique la coordination d'un grand nombre de machines compromises, appelées « zombies » ou « botnets », réparties sur différents réseaux.
 
 L'objectif principal des attaques DDoS est de perturber, voire d'interrompre, les services en ligne offerts par une organisation ciblée. Ces attaques peuvent toucher diverses industries, telles que les services bancaires, les fournisseurs de services Internet, les sites de commerce électronique, les plateformes de jeux en ligne, etc. L'ampleur croissante des attaques DDoS est une préoccupation majeure pour les organisations, car elles peuvent entraîner des pertes financières, une détérioration de la réputation, et une baisse de la confiance des utilisateurs.
@@ -8,6 +8,9 @@ L'objectif principal des attaques DDoS est de perturber, voire d'interrompre, le
 Les attaques DDoS sont devenues plus sophistiquées au fil du temps, utilisant des techniques telles que l'amplification du trafic, l'utilisation de botnets de grande envergure, et la diversification des vecteurs d'attaque. Ces attaques peuvent provoquer une congestion du réseau, épuiser les ressources des serveurs ou des dispositifs réseau, et entraîner des temps de réponse excessivement longs pour les utilisateurs légitimes.
 
 Face à cette menace croissante, il est essentiel pour les organisations de comprendre les mécanismes de protection et les contre-mesures disponibles pour atténuer les effets des attaques DDoS. La mise en place de mesures de prévention, de détection précoce et de réponse efficace est cruciale pour assurer la disponibilité continue des services et réduire les dommages potentiels causés par ces attaques.
+
+![image](https://github.com/thePFLy/spotifyDisplayer/assets/92318644/7d275b84-f4ed-4572-b3dc-c612ec2afafb)
+
 
 ## Mécanismes de protection contre les attaques DDoS
 Filtrage du trafic :
@@ -78,3 +81,4 @@ Il est important de rester à jour avec les dernières techniques d'attaque et d
 17. Jean Elyan ,[10 choses à savoir sur les attaques DDoS massives contre Dyn](https://www.lemondeinformatique.fr/actualites/lire-10-choses-a-savoir-sur-les-attaques-ddos-massives-contre-dyn-66325.html), 25 octobre 2016, consulté le 25/05/2023
 18. Wikipedia ,[Cloudflare](https://fr.wikipedia.org/wiki/Cloudflare), 16 septembre 2022, consulté le 25/05/2023
 19. DataNews ,[Cloudflare enregistre le plus grande attaque DDoS à ce jour](https://datanews.levif.be/actualite/cloudflare-enregistre-le-plus-grande-attaque-ddos-a-ce-jour/), 14 février 2022, consulté le 25/05/2023
+20. OVH ,[](https://www.ovhcloud.com/fr/security/anti-ddos/ddos-definition/), consulté le 25/05/2023
