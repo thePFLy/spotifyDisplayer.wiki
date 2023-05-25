@@ -2,13 +2,48 @@
 
 ## C'est quoi une attaque DDoS (en détail)
 
-### Définition
-Le déni de service distribué (DDoS) est une forme d'attaque informatique visant à rendre un service ou une ressource indisponible en submergeant les ressources d'un système ou d'un réseau avec un trafic excessif. Contrairement à une attaque de déni de service (DoS) classique, où un seul point d'origine est utilisé pour lancer l'attaque, une attaque DDoS implique la coordination d'un grand nombre de machines compromises, appelées « zombies » ou « botnets », réparties sur différents réseaux.
+### Qu'est ce que c'est ?
+Une attaque DDoS est une cyberattaque qui vise à rendre un site web ou un service en ligne indisponible en envoyant beaucoup trop de trafic. Cela surcharge les ressources du système et le rend inaccessible pour les utilisateurs légitimes.
+
+Le but d'une attaque DDoS est de perturber les services et de rendre un site ou un service inutilisable en envoyant une énorme quantité de demandes simultanées. Cela peut être fait en utilisant de nombreux ordinateurs infectés qui agissent ensemble.
+
+Les attaquants envoient une grande quantité de trafic falsifié à partir de différentes sources pour submerger le site ou le service ciblé. Ils utilisent des ordinateurs infectés et d'autres appareils connectés à Internet pour mener l'attaque.
+
+Ces attaques peuvent causer des problèmes importants, comme rendre un site indisponible pendant une longue période. Elles peuvent être utilisées à différentes fins, comme extorquer de l'argent, perturber les activités d'une organisation pour des raisons politiques ou causer des nuisances en ligne.
+
+Il est important de mettre en place des mesures de protection contre les attaques DDoS pour prévenir ces problèmes. Cela comprend la configuration appropriée des infrastructures réseau, la surveillance du trafic, l'utilisation de pare-feu et de systèmes de filtrage du trafic.
+
+Il est également crucial de sensibiliser et de former les utilisateurs pour qu'ils reconnaissent les signes d'une attaque imminente et évitent les erreurs de configuration qui pourraient rendre leur système plus vulnérable.
+
+En résumé, une attaque DDoS est une cyberattaque visant à rendre un site ou un service en ligne inaccessible en envoyant beaucoup trop de trafic. Les mesures de protection, telles que la configuration adéquate des infrastructures réseau et la sensibilisation des utilisateurs, sont essentielles pour prévenir ces attaques et assurer la disponibilité des services en ligne.
+
 
 ![image](https://github.com/thePFLy/spotifyDisplayer/assets/92318644/0d8f693b-6136-4cf1-a413-a5be0c9a9c9c)
 
-### But
-L'objectif principal des attaques DDoS est de perturber, voire d'interrompre, les services en ligne offerts par une organisation ciblée. Ces attaques peuvent toucher diverses industries, telles que les services bancaires, les fournisseurs de services Internet, les sites de commerce électronique, les plateformes de jeux en ligne, etc. L'ampleur croissante des attaques DDoS est une préoccupation majeure pour les organisations, car elles peuvent entraîner des pertes financières, une détérioration de la réputation, et une baisse de la confiance des utilisateurs.
+### Objectif
+Grâce à la facilité de sa mise en place, l’attaque DDoS est très populaire auprès des hackers malveillants. À commencer par les organisations criminelles, qui utilisent les attaques DDoS contre des entreprises dont l’activité commerciale passe par le Web. Un chantage financier est lancé contre la promesse de ne pas paralyser les services Internet.
+
+Une entreprise peut également se servir d’une attaque DDoS pour brider l’activité d’une entité concurrente, et par conséquent, la couler financièrement.
+
+L’attaque DDoS sert parfois de leurre à une autre attaque d’envergure, comme l’installation d’un ransomware ou le pillage de données privées.
+
+On retrouve aussi les attaques DDoS dans des actions politiques. Les « hacktivistes » peuvent s’appuyer sur l’attaque DDoS pour « punir » une grosse multinationale par exemple, rendre inaccessible un service d’état ou couper les canaux de communication d’un groupe adverse.
+
+Enfin, certains pays font usage de l’attaque DDoS pour entraver les services d’un autre pays, et ainsi déstabiliser l’action du gouvernement ciblé. Aux premières heures de la guerre en Ukraine, la Russie a été accusée d’avoir lancé de nombreuses attaques DDoS contre les services administratifs et bancaires ukrainiens.
+
+Pourquoi l’attaquant fait-il cela? Quel est le but de l’attaque DDoS? Nous avons énuméré quelques raisons plausibles ci-dessous.
+
+    Concurrence
+
+Un attaquant effectue une attaque DDoS pour se débarrasser de la concurrence, ce qui en retour est dû à des raisons financières. En mettant en œuvre une attaque DDoS, l’attaquant empêche le site Web des concurrents de faire des affaires. 
+
+    Raisons politiques
+
+Cela peut être peut-être parce que l’attaquant n’aime pas une organisation politique et veut endommager son serveur. 
+
+    Amusement
+
+Il se peut aussi qu’un attaquant le fasse parce qu’il le trouve drôle. Peut-être qu’ils s’ennuient, et c’est une façon de passer leur temps. Ou peut-être veulent-ils se prouver que c’est quelque chose qu’ils peuvent faire.
 
 ![image](https://github.com/thePFLy/spotifyDisplayer/assets/92318644/763275e8-3ef0-468b-a618-758deeea249d)
 
