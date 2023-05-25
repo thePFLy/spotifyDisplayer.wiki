@@ -1,4 +1,4 @@
-# Mécanismes de protection contre les attaques par déni de service distribué (DDoS) et déni de service (DoS)
+# Mécanismes de protection contre les attaques par déni de service distribué (DDoS)
 
 ## Introduction
 Le déni de service distribué (DDoS) est une forme d'attaque informatique visant à rendre un service ou une ressource indisponible en submergeant les ressources d'un système ou d'un réseau avec un trafic excessif. Contrairement à une attaque de déni de service (DoS) classique, où un seul point d'origine est utilisé pour lancer l'attaque, une attaque DDoS implique la coordination d'un grand nombre de machines compromises, appelées « zombies » ou « botnets », réparties sur différents réseaux.
