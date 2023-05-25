@@ -5,15 +5,26 @@
 ### Définition
 Le déni de service distribué (DDoS) est une forme d'attaque informatique visant à rendre un service ou une ressource indisponible en submergeant les ressources d'un système ou d'un réseau avec un trafic excessif. Contrairement à une attaque de déni de service (DoS) classique, où un seul point d'origine est utilisé pour lancer l'attaque, une attaque DDoS implique la coordination d'un grand nombre de machines compromises, appelées « zombies » ou « botnets », réparties sur différents réseaux.
 
+![image](https://github.com/thePFLy/spotifyDisplayer/assets/92318644/7d275b84-f4ed-4572-b3dc-c612ec2afafb)
+
 ### But
 L'objectif principal des attaques DDoS est de perturber, voire d'interrompre, les services en ligne offerts par une organisation ciblée. Ces attaques peuvent toucher diverses industries, telles que les services bancaires, les fournisseurs de services Internet, les sites de commerce électronique, les plateformes de jeux en ligne, etc. L'ampleur croissante des attaques DDoS est une préoccupation majeure pour les organisations, car elles peuvent entraîner des pertes financières, une détérioration de la réputation, et une baisse de la confiance des utilisateurs.
 
+![image](https://github.com/thePFLy/spotifyDisplayer/assets/92318644/763275e8-3ef0-468b-a618-758deeea249d)
+
+
 ### Techniques
+
+Les différents types d'attaques DDoS ciblent des composants variables d'une connexion réseau. Afin de comprendre comment les différentes attaques DDoS fonctionnent, il est nécessaire de savoir comment la connexion réseau est établie.
+
+Une connexion réseau sur Internet est constituée de nombreux composants distincts, appelés «couches». Comme c'est le cas lors de la construction d'une maison, des fondations à la toiture, chaque couche du modèle est conçue pour un objectif différent.
+
+Le modèle OSI, illustré ci-dessous, est un cadre conceptuel utilisé pour décrire la connectivité réseau en sept couches distinctes.
+
+![image](https://github.com/thePFLy/spotifyDisplayer/assets/92318644/39161eed-afb4-4c79-9bb7-f598f707998e)
+
+
 Les attaques DDoS sont devenues plus sophistiquées au fil du temps, utilisant des techniques telles que l'amplification du trafic, l'utilisation de botnets de grande envergure, et la diversification des vecteurs d'attaque. Ces attaques peuvent provoquer une congestion du réseau, épuiser les ressources des serveurs ou des dispositifs réseau, et entraîner des temps de réponse excessivement longs pour les utilisateurs légitimes.
-
-![image](https://github.com/thePFLy/spotifyDisplayer/assets/92318644/7d275b84-f4ed-4572-b3dc-c612ec2afafb)
-
-Face à cette menace croissante, il est essentiel pour les organisations de comprendre les mécanismes de protection et les contre-mesures disponibles pour atténuer les effets des attaques DDoS. La mise en place de mesures de prévention, de détection précoce et de réponse efficace est cruciale pour assurer la disponibilité continue des services et réduire les dommages potentiels causés par ces attaques.
 
 
 ## Mécanismes de protection contre les attaques DDoS
