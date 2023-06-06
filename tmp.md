@@ -1,0 +1,1 @@
+![image](https://github.com/thePFLy/spotifyDisplayer/assets/92318644/760e1799-fb58-4368-9b30-ac1c5062b5df)
